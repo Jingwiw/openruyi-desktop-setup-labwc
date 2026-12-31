@@ -6,6 +6,5 @@ if systemctl --user --quiet is-active labwc-session.target; then
 fi
 systemctl --user reset-failed noctalia.service 2>/dev/null || :
 # Start both in one transaction so Noctalia precedes graphical-session.target.
-if ! systemctl --user start labwc-session.target noctalia.service; then
-    noctalia &
-fi
+# Let Restart=on-failure handle retries; never start an untracked second shell.
+systemctl --user start labwc-session.target noctalia.service

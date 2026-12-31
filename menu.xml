@@ -6,9 +6,24 @@
         <command>foot</command>
       </action>
     </item>
-    <item label="Launcher">
+    <item label="Launcher" icon="openRuyi">
       <action name="Execute">
         <command>noctalia msg panel-open launcher</command>
+      </action>
+    </item>
+    <item label="Clipboard">
+      <action name="Execute">
+        <command>noctalia msg panel-toggle clipboard</command>
+      </action>
+    </item>
+    <item label="Settings">
+      <action name="Execute">
+        <command>noctalia msg settings-toggle</command>
+      </action>
+    </item>
+    <item label="Lock">
+      <action name="Execute">
+        <command>noctalia msg session lock</command>
       </action>
     </item>
     <separator/>

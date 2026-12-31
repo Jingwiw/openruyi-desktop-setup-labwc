@@ -11,6 +11,14 @@
   <keyboard>
     <repeatRate>25</repeatRate>
     <repeatDelay>600</repeatDelay>
+    <!-- Keep labwc bindings; use the shell's backlight backend instead of brightnessctl. -->
+    <default />
+    <keybind key="XF86MonBrightnessUp">
+      <action name="Execute"><command>noctalia msg brightness-up</command></action>
+    </keybind>
+    <keybind key="XF86MonBrightnessDown">
+      <action name="Execute"><command>noctalia msg brightness-down</command></action>
+    </keybind>
   </keyboard>
 
   <mouse>

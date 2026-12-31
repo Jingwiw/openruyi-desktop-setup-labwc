@@ -1,2 +1,21 @@
+[shell]
+polkit_agent = true
+
 [wallpaper.default]
 path = "/usr/share/openruyi-desktop-setup-labwc/labwc/openruyi.png"
+
+# Leave space for window icons on small displays without a second dock.
+[bar.default]
+margin_ends = 0
+shadow = false
+compositor_blur = false
+start = ["launcher", "workspaces", "clock"]
+center = ["taskbar"]
+end = ["tray", "notifications", "network", "volume", "battery", "control-center", "session"]
+
+[shell.launcher]
+layout = "simple"
+
+# Skip full-screen effects, not the shell's ordinary interaction feedback.
+[lockscreen]
+transition = []
