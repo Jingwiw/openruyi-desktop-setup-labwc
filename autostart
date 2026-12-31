@@ -1,11 +1,14 @@
 #!/bin/sh
-# labwc imports the Wayland environment before running autostart.
-# Clean up a stale labwc session after a compositor crash.
+# labwc already imports the Wayland environment. Retire a stale session
+# before starting a new one; do not stop other desktops on a fresh login.
 if systemctl --user --quiet is-active labwc-session.target; then
-    systemctl --user stop graphical-session.target
+    systemctl --user stop graphical-session.target || exit 1
 fi
 systemctl --user reset-failed noctalia.service 2>/dev/null || :
-# Start both in one transaction so Noctalia precedes graphical-session.target.
-if ! systemctl --user start labwc-session.target noctalia.service; then
-    noctalia &
+# The target drop-in pulls Noctalia into the same transaction. Wants=
+# tolerates failure, so report it without racing Restart=on-failure.
+systemctl --user start labwc-session.target || exit 1
+if ! systemctl --user --quiet is-active noctalia.service; then
+    echo 'Noctalia is not active; check journalctl --user -u noctalia.service' >&2
+    exit 1
 fi

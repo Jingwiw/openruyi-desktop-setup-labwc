@@ -1,2 +1,62 @@
+# Distribution defaults; user settings in ~/.config/noctalia/ take precedence.
+[shell]
+polkit_agent = true
+clipboard_enabled = true
+
+[shell.animation]
+enabled = false
+
+[shell.panel]
+shadow = false
+
+[shell.launcher]
+layout = "simple"
+
+[theme]
+source = "builtin"
+builtin = "Nord"
+mode = "dark"
+
+[wallpaper]
+transition = []
+
 [wallpaper.default]
 path = "/usr/share/openruyi-desktop-setup-labwc/labwc/openruyi.png"
+
+[widget.launcher]
+custom_image = "/usr/share/icons/hicolor/64x64/apps/openRuyi.png"
+custom_image_colorize = false
+
+[bar.main]
+position = "top"
+thickness = 34
+margin_ends = 0
+margin_edge = 0
+radius = 0
+background_opacity = 1.0
+compositor_blur = false
+shadow = false
+start = ["launcher", "workspaces", "taskbar"]
+center = ["clock"]
+end = ["tray", "notifications", "network", "volume", "battery", "control-center"]
+
+[lockscreen]
+enabled = true
+grace_period_seconds = 0
+blurred_desktop = false
+blur_intensity = 0.0
+transition = []
+
+[idle]
+pre_action_fade_seconds = 0.0
+
+# Live images may have a passwordless account. Enable after configuring PAM.
+[idle.behavior.lock]
+enabled = false
+timeout = 600
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 660
+action = "screen_off"

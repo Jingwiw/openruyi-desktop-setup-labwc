@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=openRuyi (labwc)
+Comment=Labwc and Noctalia with automatic VirtIO defaults
+Exec=/usr/libexec/openruyi-labwc-session
+TryExec=/usr/bin/labwc
+Type=Application
+DesktopNames=labwc;

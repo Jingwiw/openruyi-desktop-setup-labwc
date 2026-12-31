@@ -1,8 +1,5 @@
 #!/bin/sh
-# openRuyi labwc default shutdown
-
-# Tear down graphical-session.target (and labwc-session.target, which is
-# BindsTo= it), stopping Noctalia, xdg-desktop-portal and other units that are
-# PartOf=graphical-session.target before the Wayland socket goes away.
-# If labwc crashes this does not run; autostart cleans up on the next login.
-systemctl --user stop graphical-session.target >/dev/null 2>&1
+# Drop PartOf= services before labwc closes its Wayland socket.
+if systemctl --user --quiet is-active labwc-session.target; then
+    systemctl --user stop graphical-session.target
+fi
